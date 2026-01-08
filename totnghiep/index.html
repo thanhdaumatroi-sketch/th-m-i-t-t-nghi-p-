@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Graduation Envelope</title>
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:#f0e6d8;font-family:sans-serif;overflow:hidden}
+#envelope{width:60vw;height:auto;max-width:600px;position:relative;cursor:pointer;z-index:1}
+#envelope img{width:100%;height:auto;border-radius:12px}
+#letter{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.9);display:flex;justify-content:center;align-items:center;transform:scale(0);opacity:0;transition:1s;z-index:10}
+#letter.open{transform:scale(1);opacity:1}
+#letter img{max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 30px rgba(255,255,255,0.4)}
+#closeBtn{position:absolute;top:20px;right:30px;font-size:40px;color:white;cursor:pointer}
+</style>
+</head>
+<body>
+
+<audio id="magic" src="mr_magic_string.mp3"></audio>
+<div id="envelope" onclick="openLetter()">
+  <img src="envelope.png" alt="Envelope" />
+</div>
+<div id="letter">
+  <div id="closeBtn" onclick="closeLetter()">✕</div>
+  <img src="photo.png" alt="Result"/>
+</div>
+<script>
+function openLetter(){
+ document.getElementById('letter').classList.add('open');
+ 
+ document.getElementById('magic').play();
+}
+function closeLetter(){
+ document.getElementById('letter').classList.remove('open');
+ 
+ document.getElementById('magic').pause();
+}
+</script>
+</body>
+</html>
